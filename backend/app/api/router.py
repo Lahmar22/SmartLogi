@@ -7,6 +7,7 @@ from app.api.endpoints import (
     historique_livraison,
     livreurs,
     zone,
+    chat
 )
 
 router = APIRouter()
@@ -27,3 +28,4 @@ router.include_router(
 )
 router.include_router(livreurs.router, prefix="/livreurs", tags=["Livreurs"])
 router.include_router(zone.router, prefix="/zones", tags=["Zones"])
+router.include_router(chat.router, prefix="/chat", tags=["Chat"])
