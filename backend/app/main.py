@@ -7,3 +7,5 @@ app = FastAPI(
     description="API for managing deliveries, clients, and related entities.",
     version="1.0.0"
 )
+
+app.include_router(api_router, prefix="/api")   
