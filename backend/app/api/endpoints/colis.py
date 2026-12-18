@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.database.connexion import get_db
@@ -9,8 +9,11 @@ router = APIRouter()
 
 
 @router.get("/", response_model=list[ColisResponse])
-def get_colis(db: Session = Depends(get_db)):
-    return colis_service.get_all_colis(db)
+def get_colis(page: int = Query(1, ge=1),
+               page_size: int = Query(10, ge=1, le=100), 
+               db: Session = Depends(get_db)
+    ):
+    return colis_service.get_all_colis(page, page_size, db)
 
 
 @router.get("/suivi/{numero_suivi}", response_model=ColisResponse)
