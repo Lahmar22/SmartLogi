@@ -1,10 +1,13 @@
 from sqlalchemy.orm import Session
+from sqlalchemy import select
 
 from app.models.colis import Colis
 
 
-def get_all(db: Session):
-    return db.query(Colis).all()
+def get_all(page: int, page_size: int, db: Session):
+    offset = (page - 1) * page_size
+    query = ( select(Colis).offset(offset).limit(page_size))
+    return db.scalars(query).all()
 
 
 def get_by_id(db: Session, colis_id: int):
