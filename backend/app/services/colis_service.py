@@ -3,8 +3,8 @@ from sqlalchemy.orm import Session
 from app.repositories import colis_repository
 
 
-def get_all_colis(db: Session):
-    return colis_repository.get_all(db)
+def get_all_colis(page: int, page_size: int, db: Session):
+    return colis_repository.get_all(page, page_size, db)
 
 
 def get_colis_by_id(db: Session, colis_id: int):
