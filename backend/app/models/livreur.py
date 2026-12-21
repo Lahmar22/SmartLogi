@@ -13,6 +13,9 @@ class Livreur(Base):
     numero_telephone = Column(String, nullable=False)
     vehicule = Column(String, nullable=False)
     id_zone = Column(Integer, ForeignKey("zones.id"), nullable=False)
+    utilisateur_id = Column(Integer, ForeignKey("utilisateurs.id"), nullable=False)
+    
+    utilisateur = relationship("Utilisateur", back_populates="livreurs")
 
     zone = relationship("Zone", back_populates="livreurs")
     colis = relationship("Colis", back_populates="livreur")
