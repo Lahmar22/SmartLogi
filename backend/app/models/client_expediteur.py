@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Column, ForeignKey, Integer, String
 from sqlalchemy.orm import relationship
 
 from app.database.connexion import Base
@@ -14,4 +14,7 @@ class ClientExpediteur(Base):
     numero_telephone = Column(String, nullable=False)
     adresse = Column(String, nullable=False)
 
+    utilisateur_id = Column(Integer, ForeignKey("utilisateurs.id"), nullable=False)
+
+    utilisateur = relationship("Utilisateur", back_populates="client_expediteur")
     colis = relationship("Colis", back_populates="client_expediteur")
