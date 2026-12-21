@@ -7,6 +7,7 @@ from app.database.connexion import Base
 from app.core.config import settings
 # Import every model so SQLAlchemy registers all tables in Base.metadata.
 from app.models import (  # noqa: F401
+    utilisateur,
     client_expediteur,
     colis,
     destinataire,
