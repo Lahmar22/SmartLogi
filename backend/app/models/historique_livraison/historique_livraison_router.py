@@ -2,12 +2,12 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.database.connexion import get_db
-from backend.app.models.historique_livraison.historique_livraison_schemas import (
+from app.models.historique_livraison.historique_livraison_schemas import (
     HistoriqueLivraisonCreate,
     HistoriqueLivraisonResponse,
     HistoriqueLivraisonUpdate,
 )
-from backend.app.models.historique_livraison import historique_livraison_service
+from app.models.historique_livraison import historique_livraison_service
 
 router = APIRouter()
 
