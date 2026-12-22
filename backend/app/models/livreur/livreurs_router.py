@@ -2,8 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 
-from backend.app.models.livreur import livreur_service
-from backend.app.models.livreur.livreur_schemas import LivreurCreate, LivreurUpdate, LivreurResponse
+from app.models.livreur import livreur_service
+from app.models.livreur.livreur_schemas import LivreurCreate, LivreurUpdate, LivreurResponse
 
 from app.database.connexion import get_db
 
