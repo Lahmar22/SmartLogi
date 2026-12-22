@@ -2,8 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.database.connexion import get_db
-from backend.app.models.zone.zone_schemas import ZoneCreate, ZoneResponse, ZoneUpdate
-from backend.app.models.zone import zone_service
+from app.models.zone.zone_schemas import ZoneCreate, ZoneResponse, ZoneUpdate
+from app.models.zone import zone_service
 
 router = APIRouter()
 
