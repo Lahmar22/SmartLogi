@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
 
-from backend.app.models.chat.chat_schemas import ChatRequest, ChatResponse
-from backend.app.models.chat.llm_service import generate_response
+from app.models.chat.chat_schemas import ChatRequest, ChatResponse
+from app.models.chat.llm_service import generate_response
 
 router = APIRouter(
     prefix="/chat",
