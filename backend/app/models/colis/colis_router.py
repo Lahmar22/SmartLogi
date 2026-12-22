@@ -2,8 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.database.connexion import get_db
-from backend.app.models.colis import colis_service
-from backend.app.models.colis.colis_schemas import ColisCreate, ColisUpdate, ColisResponse
+from app.models.colis import colis_service
+from app.models.colis.colis_schemas import ColisCreate, ColisUpdate, ColisResponse
 
 router = APIRouter()
 
