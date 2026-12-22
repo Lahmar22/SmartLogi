@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Session
-from backend.app.models.livreur import livreur_repository
+from app.models.livreur import livreur_repository
 
 def get_all_livreurs(db: Session):
     return livreur_repository.get_all(db)
