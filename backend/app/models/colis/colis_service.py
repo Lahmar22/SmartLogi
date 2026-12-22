@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 
-from backend.app.models.colis import colis_repository
+from app.models.colis import colis_repository
 
 
 def get_all_colis(page: int, page_size: int, db: Session):
