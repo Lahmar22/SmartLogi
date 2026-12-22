@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 
-from backend.app.models.zone import zone_repository
+from app.models.zone import zone_repository
 
 
 def get_all_zones(db: Session):
