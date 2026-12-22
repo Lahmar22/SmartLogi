@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 
-from backend.app.models.livreur.model_livreur import Livreur
+from app.models.livreur.model_livreur import Livreur
 
 
 def get_all(db: Session):
