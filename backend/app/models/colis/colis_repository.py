@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 from sqlalchemy import select
 
-from backend.app.models.colis.model_colis import Colis
+from app.models.colis.model_colis import Colis
 
 
 def get_all(page: int, page_size: int, db: Session):
