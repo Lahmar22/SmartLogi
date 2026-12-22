@@ -1,14 +1,14 @@
 from fastapi import APIRouter
 
-from backend.app.models.zone import (
+from app.models.zone import (
     zone_router
 )
-from backend.app.models.livreur import livreurs_router
-from backend.app.models.chat import chat_router
-from backend.app.models.client_expediteur import client_expediteur_router
-from backend.app.models.colis import colis_router
-from backend.app.models.destinataire import destinataire_router
-from backend.app.models.historique_livraison import historique_livraison_router
+from app.models.livreur import livreurs_router
+from app.models.chat import chat_router
+from app.models.client_expediteur import client_expediteur_router
+from app.models.colis import colis_router
+from app.models.destinataire import destinataire_router
+from app.models.historique_livraison import historique_livraison_router
 
 router = APIRouter()
 
