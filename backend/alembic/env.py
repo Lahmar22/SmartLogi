@@ -6,15 +6,15 @@ from sqlalchemy import create_engine, pool
 from app.database.connexion import Base
 from app.core.config import settings
 # Import every model so SQLAlchemy registers all tables in Base.metadata.
-from backend.app.models.colis import (  # noqa: F401
+from app.models.colis import (  # noqa: F401
     model_colis,
 )
-from backend.app.models.client_expediteur import model_client_expediteur
-from backend.app.models.destinataire import model_destinataire
-from backend.app.models.historique_livraison import model_historique_livraison
-from backend.app.models.livreur import model_livreur
-from backend.app.models.utilisateur import model_utilisateur
-from backend.app.models.zone import model_zone
+from app.models.client_expediteur import model_client_expediteur
+from app.models.destinataire import model_destinataire
+from app.models.historique_livraison import model_historique_livraison
+from app.models.livreur import model_livreur
+from app.models.utilisateur import model_utilisateur
+from app.models.zone import model_zone
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
