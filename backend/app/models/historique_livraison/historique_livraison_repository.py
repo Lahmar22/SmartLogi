@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 
-from backend.app.models.historique_livraison.model_historique_livraison import HistoriqueLivraison
+from app.models.historique_livraison.model_historique_livraison import HistoriqueLivraison
 
 
 def get_all(db: Session):
