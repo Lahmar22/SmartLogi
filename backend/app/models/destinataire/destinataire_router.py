@@ -2,12 +2,12 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.database.connexion import get_db
-from backend.app.models.destinataire.destinataire_schemas import (
+from app.models.destinataire.destinataire_schemas import (
     DestinataireCreate,
     DestinataireResponse,
     DestinataireUpdate,
 )
-from backend.app.models.destinataire import destinataire_service
+from app.models.destinataire import destinataire_service
 
 router = APIRouter()
 
