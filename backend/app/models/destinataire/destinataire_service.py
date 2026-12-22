@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
 
-from backend.app.models.destinataire import destinataire_repository
+from app.models.destinataire import destinataire_repository
 
 
 def get_all_destinataires(db: Session):
