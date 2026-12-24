@@ -8,6 +8,8 @@ class Settings(BaseSettings):
     VLLM_BASE_URL: str
     VLLM_MODEL: str
     DATABASE_URL: str
+    ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+    SECRET_KEY: str
 
     model_config = SettingsConfigDict(
         env_file=".env",
