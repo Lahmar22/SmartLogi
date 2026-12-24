@@ -9,6 +9,7 @@ from app.models.client_expediteur import client_expediteur_router
 from app.models.colis import colis_router
 from app.models.destinataire import destinataire_router
 from app.models.historique_livraison import historique_livraison_router
+from app.models.utilisateur import utilisateur_router
 
 router = APIRouter()
 
@@ -29,3 +30,4 @@ router.include_router(
 router.include_router(livreurs_router.router, prefix="/livreurs", tags=["Livreurs"])
 router.include_router(zone_router.router, prefix="/zones", tags=["Zones"])
 router.include_router(chat_router.router, prefix="/chat", tags=["Chat"])
+router.include_router(utilisateur_router.router, prefix="/auth", tags=["Auth"])
