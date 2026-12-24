@@ -10,7 +10,6 @@ class ClientExpediteur(Base):
     id = Column(Integer, primary_key=True, index=True)
     nom = Column(String, nullable=False)
     prenom = Column(String, nullable=False)
-    email = Column(String, nullable=False)
     numero_telephone = Column(String, nullable=False)
     adresse = Column(String, nullable=False)
 
