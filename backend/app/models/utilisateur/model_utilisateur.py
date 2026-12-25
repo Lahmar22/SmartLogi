@@ -12,6 +12,6 @@ class Utilisateur(Base):
     password = Column(String, nullable=False)
     role = Column(String, nullable=False)
 
-    livreur = relationship("Livreur", back_populates="utilisateurs", uselist=False,cascade="all, delete-orphan")
+    livreur = relationship("Livreur", back_populates="utilisateur", uselist=False,cascade="all, delete-orphan")
 
-    livreur = relationship("Livreur", back_populates="utilisateurs", uselist=False,cascade="all, delete-orphan")
+    client_expediteur = relationship("ClientExpediteur", back_populates="utilisateur", uselist=False,cascade="all, delete-orphan")
