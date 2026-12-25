@@ -13,6 +13,13 @@ from app.core.security import (
 )
 
 def register(db: Session, utilisateur_data: dict):
+    role = utilisateur_data.role.upper()
+    if role not in {"LIVREUR", "CLIENT_EXPEDITEUR"}:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Unsupported user role"
+        )
+
     existing_user = utilisateur_repository.get_by_email(db, utilisateur_data.email)
 
     if existing_user:
@@ -25,13 +32,13 @@ def register(db: Session, utilisateur_data: dict):
 
     new_user = {
         "email": utilisateur_data.email,
-        "password_hash": hashed_password,
-        "role": utilisateur_data.role
+        "password": hashed_password,
+        "role": role
     }
 
     utilisateur = utilisateur_repository.create(db, new_user)
 
-    if utilisateur_data.role == "livreur":
+    if role == "LIVREUR":
         liveur = {
             "nom": utilisateur_data.nom,
             "prenom": utilisateur_data.prenom,
@@ -42,7 +49,7 @@ def register(db: Session, utilisateur_data: dict):
         }
         liveur = livreur_repository.create(db, liveur)
         
-    elif utilisateur_data.role == "client_expediteur":
+    elif role == "CLIENT_EXPEDITEUR":
         client_expediteur = {
             "nom": utilisateur_data.nom,
             "prenom": utilisateur_data.prenom,
@@ -51,14 +58,43 @@ def register(db: Session, utilisateur_data: dict):
             "utilisateur_id": utilisateur.id
         }
         client_expediteur = client_expediteur_repository.create(db, client_expediteur)
-    else:
-        raise "role not accept"
+
+    return utilisateur
 
 
-    
+def login(db: Session, email: str, password: str):
+    user = utilisateur_repository.get_by_email(db, email)
 
-    
+    if not user:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid email or password"
+        )
 
-    
+    if not verify_password(password, user.password):
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid email or password"
+        )
 
-    
+    access_token = create_access_token(
+        data={
+            "sub": str(user.id),
+            "role": user.role
+        }
+    )
+    return {
+        "access_token": access_token,
+        "token_type": "bearer"
+    }
+
+def get_me(db: Session, utilisateur_id: int):
+    utilisateur = utilisateur_repository.get_by_id(db, utilisateur_id)
+
+    if not utilisateur:
+        raise HTTPException(
+            status_code=404,
+            detail="User not found"
+        )
+
+    return utilisateur
