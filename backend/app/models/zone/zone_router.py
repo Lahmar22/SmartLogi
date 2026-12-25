@@ -1,11 +1,14 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
+from app.api.dependencies import require_roles
 from app.database.connexion import get_db
 from app.models.zone.zone_schemas import ZoneCreate, ZoneResponse, ZoneUpdate
 from app.models.zone import zone_service
 
-router = APIRouter()
+router = APIRouter(
+    dependencies=[Depends(require_roles("GESTIONNAIRE"))]
+)
 
 
 @router.get("/", response_model=list[ZoneResponse])
