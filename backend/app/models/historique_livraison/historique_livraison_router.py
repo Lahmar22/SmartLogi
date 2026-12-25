@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
+from app.api.dependencies import require_roles
 from app.database.connexion import get_db
 from app.models.historique_livraison.historique_livraison_schemas import (
     HistoriqueLivraisonCreate,
@@ -9,7 +10,9 @@ from app.models.historique_livraison.historique_livraison_schemas import (
 )
 from app.models.historique_livraison import historique_livraison_service
 
-router = APIRouter()
+router = APIRouter(
+    dependencies=[Depends(require_roles("GESTIONNAIRE"))]
+)
 
 
 @router.get("/", response_model=list[HistoriqueLivraisonResponse])
