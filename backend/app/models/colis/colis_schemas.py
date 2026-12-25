@@ -24,6 +24,13 @@ class ColisResponse(ColisCreate):
     class Config:
         from_attributes = True
 
+
+class ColisStatutPublicResponse(BaseModel):
+    statut: str
+    derniere_mise_a_jour: datetime
+    ville_destination: str
+
+
 class ColisUpdate(BaseModel):
     numero_suivi: str | None = None
     description: str | None = None
