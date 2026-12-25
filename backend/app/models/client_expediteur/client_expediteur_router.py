@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
+from app.api.dependencies import require_roles
 from app.database.connexion import get_db
 from app.models.client_expediteur.client_expediteur_schemas import (
     ClientExpediteurCreate,
@@ -9,7 +10,9 @@ from app.models.client_expediteur.client_expediteur_schemas import (
 )
 from app.models.client_expediteur import client_expediteur_service
 
-router = APIRouter()
+router = APIRouter(
+    dependencies=[Depends(require_roles("GESTIONNAIRE"))]
+)
 
 
 @router.get("/", response_model=list[ClientExpediteurResponse])
